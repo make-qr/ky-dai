@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lấy lại bài đã học – Cờ Tướng</title>
+<style>body{font:18px/1.6 system-ui,"Noto Sans",sans-serif;max-width:560px;margin:0 auto;padding:32px 20px;background:#fbf8f2;color:#26211c}h1{font-size:28px;line-height:1.25;margin:0 0 12px}button{font:inherit;font-weight:700;padding:12px 22px;border:0;border-radius:12px;background:#c24a2e;color:#fff;cursor:pointer}a{color:#a63a20}</style>
+</head>
+<body>
+<h1>Lấy lại bài đã học</h1>
+<p id="say"></p>
+<p><button id="get" hidden>Tải bản sao lưu</button></p>
+<p id="next" hidden>Tải xong, mở <a href="https://co-tuong.monkeymart.one/hoc.html">trang học mới</a>, vào Chọn bài, Của tôi, rồi bấm Mở bản sao lưu.</p>
+<script>
+  let me = null;
+  try { me = JSON.parse(localStorage.getItem('kydai.learn')); } catch { /* chế độ riêng tư */ }
+  const n = me ? Object.keys(me.done || {}).length : 0, $ = (id) => document.getElementById(id);
+  $('say').textContent = me ? `Trình duyệt này đang giữ ${n} bài đã học, ${Object.keys(me.fav || {}).length} bài yêu thích, ${Object.keys(me.notes || {}).length} ghi chú từ địa chỉ cũ.` : 'Trình duyệt này không có bài đã học nào từ địa chỉ cũ.';
+  $('get').hidden = $('next').hidden = !me;
+  $('get').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ kydai: 1, learn: me })], { type: 'application/json' }));
+    a.download = 'co-tuong-sao-luu.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+</script>
+</body>
+</html>
